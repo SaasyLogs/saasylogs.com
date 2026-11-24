@@ -189,11 +189,27 @@ not a taste call, and there's a note about judging it at 1:1.
   stand behind; the site cannot then do it.
 - Promote what it does. Don't argue with feedback nobody gave.
 
+## Visit counts
+
+Decided 24 Nov: the site counts visits with GoatCounter (no cookies), so
+tagged links (`utm_campaign`) show which posts bring people here, and the
+Install buttons carry `data-goatcounter-click="install-marketplace"` to count
+the step after. Until then the site had no analytics, on purpose: the
+product's stance on customer data starts here.
+
+- `count.js` at the root is GoatCounter's own script (ISC licence), copied so
+  the page runs a pinned copy. To update it, replace the file from
+  `https://gc.zgo.at/count.js`, read the diff, and bump `?v=` on every page.
+- Every page gets the script line before `</body>`. A new page without it
+  simply isn't counted.
+- The add-on has no analytics. The Privacy section says the counting covers
+  the website only; keep it that way.
+- Visits from `localhost` aren't counted. To skip your own visits on the live
+  site, open `https://saasylogs.com/#toggle-goatcounter` once per browser.
+
 ## Known gaps
 
 - Protect `main` in repo Settings → Rules (free for public repos): require a
   PR, no direct pushes.
 - The repo is still on the pre-`release/vN` branching model — see the migration
   note in `SaasyLogs/App/CLAUDE.md`.
-- No analytics, by choice. The product's stance on customer data starts here,
-  so decide deliberately before adding any.
