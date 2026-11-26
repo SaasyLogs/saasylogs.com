@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The site's real pages, by their canonical addresses (26 Nov). No lastmod:
+     it would have to be updated by hand on every change, and a stale date is
+     worse than none, since Google stops trusting a sitemap whose dates are
+     wrong. Add a page here when the site gets one. /brand/ is left out on
+     purpose: it's reference material, not a page for searchers. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://saasylogs.com/</loc></url>
+  <url><loc>https://saasylogs.com/see/</loc></url>
+  <url><loc>https://saasylogs.com/changes/</loc></url>
+</urlset>

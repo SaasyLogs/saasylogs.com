@@ -1,0 +1,6 @@
+# Everything on saasylogs.com may be crawled. This file exists to point
+# search engines at the sitemap.
+User-agent: *
+Allow: /
+
+Sitemap: https://saasylogs.com/sitemap.xml
