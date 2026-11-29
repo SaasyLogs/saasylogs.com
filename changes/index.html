@@ -55,9 +55,6 @@
     <ul>
       <li><strong>Very large logs.</strong> Logs over about 10&nbsp;MB may not finish
         inside Google's 6-minute limit for a single run.</li>
-      <li><strong>One log at a time.</strong> When a save hands work to a future,
-        queueable or batch job, that work is in a different log, and the two
-        aren't joined up yet.</li>
       <li><strong>The object path isn't built yet.</strong> The code path shows which
         trigger fired what; which records were touched, in order, is next.</li>
       <li><strong>Limits in other languages.</strong> If your org isn't set to
@@ -69,6 +66,45 @@
       <li><strong>Shared filters.</strong> Two people filtering the same Trace tab
         at the same time change each other's view. A filter view you make in
         Sheets (Data → Filter views) is yours alone.</li>
+    </ul>
+  </section>
+
+  <section class="release">
+    <h2>v0.12.0 <span class="when">28 November 2026 · 1adb8db</span></h2>
+    <h3>New</h3>
+    <ul>
+      <li><strong>Several logs in one run.</strong> Choose more than one
+        .log file, or drop them in together, and one run reads them all.
+        Each log gets its own Scrubbed tab, and the Trace tab holds every
+        log with a Log column to filter by.</li>
+      <li><strong>Read together.</strong> The Summary covers every log the
+        way it covers one: at a glance, what happened, findings, code path,
+        limits and methods, each marked with the log it came from. Governor
+        limits stay per log, because each transaction gets its own.</li>
+      <li><strong>One action across several logs.</strong> When a save hands
+        work to a future, queueable or batch job, Saasy Logs links the logs
+        back into one journey, in the order it ran, and says how each step
+        was linked.</li>
+      <li><strong>Compare before and after.</strong> Choose two logs and the
+        Summary sets them side by side: what changed, what each one did,
+        findings that are new or gone, and limits and methods before and
+        after. Counts decide what changed, never the clock.</li>
+      <li>Test runs are recognised on their own, and the Summary says so.</li>
+    </ul>
+    <h3>Changed</h3>
+    <ul>
+      <li>The sheet is easier to read: a white background, a lighter tan,
+        and dark section bands.</li>
+    </ul>
+    <p>v0.11.2 and v0.11.3 reached Marketplace installs with this release.</p>
+  </section>
+
+  <section class="release">
+    <h2>v0.11.3 <span class="when">24 November 2026 · 9ac1364</span></h2>
+    <h3>Fixed</h3>
+    <ul>
+      <li>The <strong>Run time</strong> line at the end of the Summary was
+        missing on every run since v0.11.1. It is back.</li>
     </ul>
   </section>
 
