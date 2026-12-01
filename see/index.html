@@ -124,6 +124,30 @@
   </section>
 
   <section class="see-step">
+    <h2>Several logs</h2>
+    <h3>Read one save's logs together</h3>
+    <p>
+      When a save hands work to a future or queueable job, Salesforce
+      writes a log for each. Choose them all in one run. The Summary puts them
+      in the order they ran and says how each one was linked: the parent log
+      builds or calls the job, the link was matched from the type of job, or
+      the job could be from more than one log. The Trace tab has a Log column
+      to filter by.
+    </p>
+    <h3>Compare before and after</h3>
+    <p>
+      Choose two logs of the same action, one from before your change and one
+      from after. The Summary sets them side by side, and the counts decide
+      whether it got better, worse, mixed or fixed. The clock doesn't.
+    </p>
+    <p>
+      <strong>Tip:</strong> set Apex Code to FINE on the trace flag. At FINE
+      the parent log names the job it starts, which is what the links are
+      built from.
+    </p>
+  </section>
+
+  <section class="see-step">
     <h2>What your own logs can show</h2>
     <ul>
       <li>A trigger re-entering itself, and how many times.</li>
@@ -133,6 +157,8 @@
       <li>The methods that cost the most, by their own time and in total.</li>
       <li>The same query shape running more than once.</li>
       <li>When the log itself is incomplete, and what that does to the numbers.</li>
+      <li>A trigger that runs again in a later log, from the same save.</li>
+      <li>What changed between two runs, by count.</li>
     </ul>
     <p class="see-cta">
       <a href="/" class="cta-btn secondary">Back to the homepage</a>
