@@ -59,23 +59,39 @@ Verified at 512 / 128 / 64. At 32 it does turn to mush, which is what
 **Anything embedding the logo regenerates with it:** `logo-128/256/512.png`,
 `avatar-512.png`, `/og-image.png`, `github-social-preview.png`.
 
-## Palette: Ember
+## Palette
+
+Changed 22 Dec (DUCK-74): the site, the Sheet and the trace viewer share one
+set of colours. The live lists are in `styles.css` here, and in `Render.gs` and
+`ViewerStyle.html` in the App repo. The logo did not change.
+
+**The logo's own colours**
 
 | Token | Hex | Use |
 |---|---|---|
-| Marigold | `#f59e0b` | tile, brand colour, accents |
-| Copper | `#e2622a` | keyline, "Logs", headline emphasis |
-| Ember | `#c1362b` | dialog accent, warnings, the gap line |
-| Soot | `#17120f` | dark backgrounds, sunglasses |
-| Chalk | `#faf6f3` | letters, text on dark |
+| Marigold | `#f59e0b` | tile |
+| Copper | `#e2622a` | keyline |
+| Soot | `#17120f` | sunglasses |
+| Chalk | `#faf6f3` | letters |
+
+**The site**
+
+| Use | Light | Dark |
+|---|---|---|
+| Page | `#f7f9fb` | `#191919` |
+| Card | `#ffffff` | `#1f1f1f` |
+| Text | `#1b1e24` | `#eaecf0` |
+| Secondary text | `#4f5866` | `#a5acbb` |
+| Accent, buttons, links | `#b23f16` | `#ff9166` |
 
 **Contrast, measured:**
 
-- Chalk on Marigold — **2.00:1**. Below WCAG for text, which is why it is only
+- Text on the page: **15.82:1** light, **14.86:1** dark.
+- Accent on the page: **5.50:1** light, **7.95:1** dark.
+- Chalk on Marigold: **2.00:1**. Below WCAG for text, which is why it is only
   used for heavy letterforms at 128px and up, never for words.
-- Soot on Marigold — **8.65:1**. What `favicon.svg` uses, because at 16px
+- Soot on Marigold: **8.65:1**. What `favicon.svg` uses, because at 16px
   weight stops compensating for contrast.
-- Copper on Chalk — **3.25:1**. Large text only.
 
 Every colour in the logo is **fixed**. An earlier version switched with
 `prefers-color-scheme`; it was reverted because the file gets rendered by
