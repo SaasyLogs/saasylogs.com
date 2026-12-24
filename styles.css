@@ -11,79 +11,44 @@
    legal, footer.
    ========================================================================== */
 /* ============================================================
-     THE PALETTE (22 Dec, DUCK-74)
+     THE PALETTE (23 Dec, DUCK-74)
 
-     The trace viewer's colours: charcoal, cool greys, one bright colour
-     per kind. The brown-based greys before this went with the logo's
-     Marigold but read as a manila folder beside the viewer.
+     The dark log viewer's colours (charcoal, white, grey, cyan, lime)
+     led by violet. Chosen from eight palettes on 23 Dec; the orange is
+     gone, logo included. The add-on uses the same list; see brand/README.md.
 
-       - the primary action is ORANGE, the logo's family, never red
-       - red stays reserved for ERROR and CRITICAL
-       - severity renders as a solid badge, so shape carries the
-         signal before hue does — survives greyscale and colour
-         blindness
-       - every text pair is 4.5:1 or better, in light and in dark
+       - VIOLET is the logo, the tagline and the buttons
+       - CYAN is links and focus
+       - LIME is what is done
+       - red is for ERROR and CRITICAL only
+       - severity and kind fill their cell and carry the word, as in
+         the Sheet, so colour is never the only signal
+       - every text pair is 4.5:1 or better
 
-     The logo keeps its own colours; see brand/README.md.
-
-     Light is the default. Dark is applied via prefers-color-scheme,
-     so the page follows the reader's system setting with no toggle.
+     Dark for everyone, whatever the reader's system setting, because
+     that is what the trace viewer looks like.
      ============================================================ */
 
   :root {
-    color-scheme: light dark;
+    color-scheme: dark;
 
-    --bg-main:    #f7f9fb;
-    --bg-card:    #ffffff;
-    --bg-deep:    #e9edf2;
-    --border:     #c6cdd7;
-    --border-soft:#dde2e9;
+    --bg-main:    #191919;
+    --bg-card:    #1f1f1f;
+    --border:     #3a3d44;
 
-    --text-main:  #1b1e24;
-    --text-muted: #4f5866;
-    --text-faint: #5d6675;
+    --text-main:  #eaecf0;
+    --text-muted: #a5acbb;
+    --text-faint: #959cac;
 
-    --accent:       #b23f16;
-    --accent-hover: #8c300f;
-    --on-accent:    #ffffff;
-    --accent-glow:  rgba(178, 63, 22, .18);
+    --accent:       #c5a5ff;
+    --accent-hover: #d9c4ff;
+    --on-accent:    #20103f;
+    --accent-glow:  rgba(197, 165, 255, .2);
+    --link:         #5feded;
 
-    --sev-crit-bg: #a3211a;  --sev-crit-fg: #ffffff;
-    --sev-err-bg:  #c93b33;  --sev-err-fg:  #ffffff;
-    --sev-warn-bg: #f7cf5f;  --sev-warn-fg: #2e2500;
-    --sev-info-bg: #e1e6ec;  --sev-info-fg: #424a57;
-
-    --now-fg:   #2f6b12;
-    --next-fg:  #8a5a00;
-    --later-fg: #4f5866;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg-main:    #191919;
-      --bg-card:    #1f1f1f;
-      --bg-deep:    #121212;
-      --border:     #3a3d44;
-      --border-soft:#2b2d32;
-
-      --text-main:  #eaecf0;
-      --text-muted: #a5acbb;
-      --text-faint: #959cac;
-
-      --accent:       #ff9166;
-      --accent-hover: #ffab88;
-      --on-accent:    #2b1208;
-      --accent-glow:  rgba(255, 145, 102, .2);
-
-      --sev-crit-bg: #a3211a;  --sev-crit-fg: #ffffff;
-      --sev-err-bg:  #c93b33;  --sev-err-fg:  #ffffff;
-      --sev-warn-bg: #f7cf5f;  --sev-warn-fg: #2e2500;
-      --sev-info-bg: #30333a;  --sev-info-fg: #cdd2dc;
-
-      --now-fg:   #9be962;
-      --next-fg:  #f7cf5f;
-      --later-fg: #a5acbb;
-    }
+    --now-fg:   #9be962;
+    --next-fg:  #f7cf5f;
+    --later-fg: #a5acbb;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -96,10 +61,10 @@
     margin: 0;
   }
 
-  a { color: var(--accent); }
+  a { color: var(--link); }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--link);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -274,87 +239,63 @@
   }
   .steps strong { color: var(--text-main); font-weight: 650; }
 
-  /* ---------------- the narration ---------------- */
+  /* ---------------- samples: drawn as the Sheet draws them ----------------
+     Decided 23 Dec: the site must not look better than the product. So a
+     sample is a plain white grid with charcoal bands, whole cells filled with
+     colour and teal figures, on a dark page, because the Sheet stays white.
+     These values are the list at the top of Render.gs in the App repo; change
+     them there first, then here. */
 
-  .story {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 26px 30px;
-    margin-bottom: 30px;
+  .story, .sample {
+    --s-base: #ffffff;  --s-ink: #1f2328;   --s-rule: #aab2bd;
+    --s-band: #1f1f1f;  --s-on-band: #eaecf0;  --s-light: #e9edf2;
+    --s-number: #0b6870;
+    background: var(--s-base); color: var(--s-ink);
+    border: 1px solid var(--s-rule);
+    font-family: Roboto, Arial, sans-serif;
   }
+
+  .story { margin-bottom: 30px; }
   .story-head {
-    font-size: .72rem; letter-spacing: .13em; text-transform: uppercase;
-    color: var(--text-faint); font-weight: 700; margin-bottom: 16px;
+    background: var(--s-band); color: var(--s-on-band);
+    font-size: .88rem; font-weight: 700; text-transform: uppercase;
+    padding: 6px 10px;
   }
-  .story p {
-    margin: 0 0 14px;
-    font-size: 1.06rem;
-    line-height: 1.6;
-  }
-  .story p:last-child { margin-bottom: 0; }
-  .story .lead { font-weight: 650; color: var(--text-main); }
-  .story .rest { color: var(--text-muted); }
+  .story p { margin: 0; padding: 6px 10px; font-size: .92rem; line-height: 1.5; }
+  .story .lead { background: var(--s-light); font-weight: 700; }
 
   .story-note {
     text-align: center; color: var(--text-faint);
     font-size: .87rem; max-width: 640px; margin: 0 auto 76px;
   }
 
-  /* ---------------- sample output ---------------- */
-
-  .sample {
-    background: var(--bg-deep);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 20px;
-    overflow-x: auto;
-    margin-bottom: 76px;
-  }
-  .sample table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: .86rem; }
+  .sample { overflow-x: auto; margin-bottom: 76px; }
+  .sample:has(+ .story-note) { margin-bottom: 30px; }
+  .sample table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: .88rem; }
   .sample th {
-    text-align: left; padding: 6px 12px 10px;
-    color: var(--text-muted); font-weight: 600;
-    border-bottom: 1px solid var(--border);
-    font-size: .74rem; letter-spacing: .09em; text-transform: uppercase;
+    background: var(--s-band); color: var(--s-on-band);
+    text-align: left; padding: 6px 10px; font-weight: 700;
+    font-size: .82rem; text-transform: uppercase;
   }
-  .sample td { padding: 10px 12px; border-bottom: 1px solid var(--border-soft); vertical-align: top; }
+  .sample td { padding: 6px 10px; border-bottom: 1px solid var(--s-rule); vertical-align: middle; }
   .sample tr:last-child td { border-bottom: 0; }
-  .sample code {
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-    font-size: .82rem; color: var(--text-muted);
-  }
+  .sample code { font-family: "Roboto Mono", Menlo, Consolas, monospace; font-size: .8rem; }
+  .sample .num { text-align: right; color: var(--s-number); font-variant-numeric: tabular-nums; }
+  .sample th.num { color: var(--s-on-band); }
+  .sample .mid { text-align: center; }
+  .sample td.count { text-align: center; color: var(--s-number); }
 
-  /* The trace sample. Tighter rows than the findings table because the point
-     is the shape of the path, not the prose in any one row. */
-  .sample table.trace { min-width: 660px; font-size: .82rem; }
-  .sample table.trace td { padding: 7px 12px; }
-  .sample table.trace .num { text-align: right; font-variant-numeric: tabular-nums;
-                             font-family: "SF Mono", Menlo, Consolas, monospace; }
-  .sample table.trace th.num { text-align: right; }
-  .sample table.trace tr.hot td { background: var(--accent-glow); }
-  .sample table.trace tr.hot .num { font-weight: 700; color: var(--accent); }
-  .k {
-    display: inline-block; font-size: .66rem; letter-spacing: .07em;
-    text-transform: uppercase; font-weight: 700; padding: 2px 7px;
-    border-radius: 4px; background: var(--bg-card); border: 1px solid var(--border);
-    color: var(--text-muted); white-space: nowrap;
+  /* Kind and Severity fill the whole cell, as in the Sheet. The word is
+     always there, so colour is never the only signal. */
+  .sample td.k, .sample td.sev {
+    text-align: center; font-weight: 700; font-size: .74rem; white-space: nowrap;
+    background: #30333a; color: #cdd2dc;
   }
-  .k-trig { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-  .k-wf   { background: var(--sev-warn-bg); border-color: var(--sev-warn-bg); color: var(--sev-warn-fg); }
-
-  /* Severity as a solid badge: shape reads before hue, so it still
-     works in greyscale, in a screenshot, and for colourblind readers. */
-  .sev {
-    display: inline-block;
-    font-weight: 700; font-size: .68rem; letter-spacing: .07em;
-    white-space: nowrap; padding: 3px 9px; border-radius: 4px;
-    font-family: "SF Mono", Menlo, Consolas, monospace;
-  }
-  .sev-crit { background: var(--sev-crit-bg); color: var(--sev-crit-fg); }
-  .sev-err  { background: var(--sev-err-bg);  color: var(--sev-err-fg);  }
-  .sev-warn { background: var(--sev-warn-bg); color: var(--sev-warn-fg); }
-  .sev-info { background: var(--sev-info-bg); color: var(--sev-info-fg); }
+  .sample td.k-trig   { background: #c5a5ff; color: #20103f; }
+  .sample td.k-wf     { background: #f7cf5f; color: #2e2500; }
+  .sample td.sev-crit { background: #a3211a; color: #ffffff; }
+  .sample td.sev-err  { background: #c93b33; color: #ffffff; }
+  .sample td.sev-warn { background: #f7cf5f; color: #2e2500; }
 
   /* ---------------- now / next / later ---------------- */
 
@@ -441,6 +382,8 @@
     display: block; width: 100%; height: auto;
     border: 1px solid var(--border); border-radius: 8px;
   }
+  /* A window, not a whole sheet: full width would blow it up. */
+  .see figure.small img { max-width: 34rem; margin: 0 auto; }
   .see-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
 
   /* ---------------- legal ---------------- */
@@ -462,7 +405,7 @@
   /* ---------------- footer ---------------- */
 
   footer {
-    background-color: var(--bg-deep);
+    background-color: var(--bg-card);
     padding: 34px 20px;
     text-align: center;
     font-size: .9rem;

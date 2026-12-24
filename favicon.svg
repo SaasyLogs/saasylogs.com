@@ -9,13 +9,13 @@
     identity, so the favicon keeps those alone, scaled up to fill the tile.
     Recognisable in a tab strip at 16px, still on-brand next to logo.svg.
 
-    Soot shades on a Marigold tile, not the logo's Marigold-on-Ember-keyline:
+    Soot shades on a pale violet tile, not the logo's deep violet and keyline:
     a 4% keyline is sub-pixel at 32px and turns to mush, so the small mark
-    takes its contrast from the tile instead. 8.65:1, and the brand colour is
+    takes its contrast from the tile instead. 9.03:1, and the brand colour is
     the thing you actually see in a tab strip. Trello #15 - different problem
     at this size, so a different answer.
   -->
-  <rect width="512" height="512" rx="88" fill="#f59e0b"/>
+  <rect width="512" height="512" rx="88" fill="#c5a5ff"/>
 
   <!-- Inset and optically centred so the lenses clear the rounded corners -->
   <g transform="translate(256 246) scale(0.84) translate(-256 -256)">

@@ -4,13 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Saasy Logs — see it on a real log</title>
-<meta name="description" content="One real Salesforce debug log, 168,714 lines from a bulk update that died on the CPU limit, and what Saasy Logs made of it, step by step.">
+<meta name="description" content="One Salesforce debug log, 14,222 lines from an Apex test, and what Saasy Logs made of it, step by step.">
 <link rel="canonical" href="https://saasylogs.com/see/">
-<meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg?v=2">
-<link rel="icon" href="/brand/favicon.ico?v=2" sizes="any">
-<link rel="stylesheet" href="/styles.css?v=6">
+<meta name="theme-color" content="#191919">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg?v=3">
+<link rel="icon" href="/brand/favicon.ico?v=3" sizes="any">
+<link rel="stylesheet" href="/styles.css?v=8">
 </head>
 <body>
 
@@ -18,14 +17,14 @@
   THE SEE PAGE (#91), 3 Oct.
 
   One real log, start to finish. Every number on this page is copied from the
-  output of that one run (v0.11.0, label demo-cpu-blowout); none is rounded
+  output of that one run (v0.13.0, label OpportunityChainTest); none is rounded
   into a nicer claim and none comes from anywhere else. If the screenshots are
   retaken, re-read the numbers off the new run.
 
-  The log: a real 25 MB CPU-blowout log. Values, emails and record IDs are
-  scrubbed; the employer's name and two office-identifying profile names were
-  replaced. Class, flow and vendor names are as they were, on purpose: they
-  are common names, and they are what makes the screenshots read as real.
+  The log: OpportunityChainTest, a test run in a lab org with made-up data
+  (since v0.13.0). Public pages use dev and lab logs only, so every name here
+  is one written for the lab. The numbers are what v0.13.0 says about that
+  log; run it again and check them if the engine changes.
 
   Claim only what the homepage's Now list says works. Async hand-offs, the
   object path and many logs at once are Next, so they are not here.
@@ -33,70 +32,89 @@
 
 <div class="changes see">
   <p class="wordmark">
-    <a class="home" href="/"><img src="/brand/favicon.svg?v=2" width="26" height="26" alt=""><b>Saasy&nbsp;Logs</b></a>
+    <a class="home" href="/"><img src="/brand/favicon.svg?v=3" width="26" height="26" alt=""><b>Saasy&nbsp;Logs</b></a>
     <a class="top" href="/#how">How it works</a>
   </p>
 
   <h1>See it on a real log</h1>
   <p class="lede">
-    One real Salesforce debug log: 168,714 lines from a bulk update of Tasks
-    that died. This is what Saasy&nbsp;Logs made of it, in the order you would
-    see it.
+    One Salesforce debug log: 14,222 lines from an Apex test that wins
+    opportunities. The code and data are from a practice org. This is what
+    Saasy&nbsp;Logs made of it, in the order you would see it.
   </p>
 
   <section class="see-step">
-    <h2><span class="n">1</span> Upload the log</h2>
+    <h2><span class="n">1</span> Choose the log</h2>
     <p>
       Open a Google Sheet, start Saasy&nbsp;Logs from the Extensions menu, and
       choose the <code>.log</code> file you downloaded from Salesforce. Or paste
       it. It is read inside that spreadsheet.
     </p>
-    <figure>
-      <img src="img/02-analyze-dialog.png" width="1280" height="800" loading="lazy"
-           alt="The Analyze dialog inside Google Sheets, with demo-cpu-blowout.log chosen and ready to analyze">
+    <figure class="small">
+      <img src="img/analyze.png" width="1000" height="1123" loading="lazy"
+           alt="The Analyze window inside Google Sheets, with one log file chosen and ready to analyze">
     </figure>
   </section>
 
   <section class="see-step">
     <h2><span class="n">2</span> It says what happened first</h2>
     <p>
-      Before any table, a sentence: this transaction died on the Apex CPU time
-      limit, in <code>TriggerHandlerUtility.findTriggerRelations</code>. Under
-      it, the things worth knowing: seven workflow rules were evaluated 13,750
-      times and never matched, and 96% of the elapsed time has no log line
-      explaining it.
+      Before any table, a few sentences. This log is a test run with 3 test
+      methods. More than half of its 4.89&nbsp;seconds is one stretch of
+      2.51&nbsp;seconds with nothing in the log to explain it, and the Summary
+      says which method it was in and which log line it starts from.
     </p>
     <p>
-      It also says when the log itself is incomplete. Salesforce discarded
-      35.8&nbsp;MB of this one, so any total that spans the gap is marked as
-      unreliable rather than reported as fact.
+      Next, the save that cost the most: one update to Opportunity took
+      3.02&nbsp;seconds, counting every trigger, flow and validation it set off.
+    </p>
+    <p>
+      If Salesforce cut part of a log out, the Summary says that too, because
+      the totals can't be trusted across the missing part. This log is
+      complete.
     </p>
     <figure>
-      <img src="img/03-summary-what-happened.png" width="1280" height="800" loading="lazy"
-           alt="The Summary tab: What happened, leading with the CPU limit failure, then ranked findings marked critical, warn and info">
+      <img src="img/summary.png" width="1600" height="970" loading="lazy"
+           alt="The Summary tab: What happened, starting with a test run of 3 test methods and a 2.51 second gap, then findings marked warn and info">
     </figure>
   </section>
 
   <section class="see-step">
     <h2><span class="n">3</span> Then the path it took</h2>
     <p>
-      Seven steps instead of 168,714 lines. The one that matters is
-      <code>TaskTrigger</code>: it ran 99 times, re-entering itself, for
-      174,256&nbsp;ms. That is the cause, and it is the thing nobody spots by
-      scrolling.
+      Each test method, and what it set off. In
+      <code>bulkWinStaysInsideLimits</code>, the update fires
+      <code>OpportunityTrigger</code>. The trigger's work carries on in a
+      future method, <code>AccountRollupService.recalcLater</code>, and a
+      queueable job, <code>OppFollowUpQueueable</code>.
     </p>
     <p>
-      Below it, CPU time sits at 120% of its limit, in red. Limits are grouped
-      by namespace, so a managed package's usage is never mixed into yours.
+      Below it, how much of each governor limit was used, grouped by
+      namespace, so a managed package's usage is never mixed into yours.
     </p>
     <figure>
-      <img src="img/04-code-path-and-limits.png" width="1280" height="800" loading="lazy"
-           alt="The code path: AccountTrigger, ContactTrigger and flows, then TaskTrigger run 99 times; below, limits by namespace with CPU time at 120 percent">
+      <img src="img/code-path.png" width="1600" height="1186" loading="lazy"
+           alt="The code path: each test method with OpportunityTrigger, the future method and the queueable job under it; below, limits by namespace">
     </figure>
   </section>
 
   <section class="see-step">
-    <h2><span class="n">4</span> Every step, when you need it</h2>
+    <h2><span class="n">4</span> See it as a map</h2>
+    <p>
+      Open trace viewer draws the same run as shapes: triggers, classes,
+      queries, saves and debug lines, in the order they ran, with what each one
+      called underneath it. Click a shape for its detail: when it started, how
+      long it took, and its line in the log. Download picture saves the whole
+      map as an image.
+    </p>
+    <figure>
+      <img src="img/trace-viewer.png" width="1600" height="924" loading="lazy"
+           alt="The trace viewer: the run drawn as connected shapes in order, with the detail of the selected step beside it">
+    </figure>
+  </section>
+
+  <section class="see-step">
+    <h2><span class="n">5</span> Every step, when you need it</h2>
     <p>
       The Trace tab lists every trigger, method, flow and query in the order it
       ran, with the class that called it and the object it ran on. It is
@@ -104,13 +122,13 @@
       through the whole transaction.
     </p>
     <figure>
-      <img src="img/05-trace.png" width="1280" height="800" loading="lazy"
+      <img src="img/trace.png" width="1600" height="770" loading="lazy"
            alt="The Trace tab: rows in order with time, kind, namespace, called from, class, method, object, an indented execution path and milliseconds">
     </figure>
   </section>
 
   <section class="see-step">
-    <h2><span class="n">5</span> And a copy you can send</h2>
+    <h2><span class="n">6</span> And a copy you can send</h2>
     <p>
       Every run also writes a scrubbed copy of the log on its own tab. Emails,
       contact and account names, and the values the code printed are
@@ -118,7 +136,7 @@
       can still read it.
     </p>
     <figure>
-      <img src="img/06-scrubbed-copy.png" width="1280" height="800" loading="lazy"
+      <img src="img/scrubbed.png" width="1451" height="797" loading="lazy"
            alt="The Scrubbed tab: a note saying what was replaced, then the log line by line with values replaced and names kept">
     </figure>
   </section>

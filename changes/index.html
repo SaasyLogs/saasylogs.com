@@ -6,11 +6,10 @@
 <title>Saasy Logs — what has changed</title>
 <meta name="description" content="Every Saasy Logs release, newest first: what is new, what was fixed, what is known to be wrong, and what is being worked on next.">
 <link rel="canonical" href="https://saasylogs.com/changes/">
-<meta name="theme-color" content="#f7f9fb" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#191919" media="(prefers-color-scheme: dark)">
-<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg?v=2">
-<link rel="icon" href="/brand/favicon.ico?v=2" sizes="any">
-<link rel="stylesheet" href="/styles.css?v=6">
+<meta name="theme-color" content="#191919">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg?v=3">
+<link rel="icon" href="/brand/favicon.ico?v=3" sizes="any">
+<link rel="stylesheet" href="/styles.css?v=8">
 </head>
 <body>
 
@@ -31,7 +30,7 @@
 
 <div class="changes">
   <p class="wordmark">
-    <a class="home" href="/"><img src="/brand/favicon.svg?v=2" width="26" height="26" alt=""><b>Saasy&nbsp;Logs</b></a>
+    <a class="home" href="/"><img src="/brand/favicon.svg?v=3" width="26" height="26" alt=""><b>Saasy&nbsp;Logs</b></a>
     <a class="top" href="/#status">What works today</a>
   </p>
 
@@ -67,6 +66,51 @@
         at the same time change each other's view. A filter view you make in
         Sheets (Data → Filter views) is yours alone.</li>
     </ul>
+  </section>
+
+  <!-- DRAFT until v0.13.0 is published: fill in the date. -->
+  <section class="release">
+    <h2>v0.13.0 <span class="when">DATE December 2026 · 45e29cb</span></h2>
+    <h3>New</h3>
+    <ul>
+      <li><strong>A trace viewer.</strong> Extensions → SaasyLogs → Open trace
+        viewer draws the run as a map: each trigger, flow, class, query, save
+        and debug line as a shape, in the order it ran, with what each one
+        called underneath it. Click a shape for its detail, drag shapes to
+        move them, and choose Tidy layout to put them back.</li>
+      <li><strong>Validation rules, grouped.</strong> In the viewer, the
+        rules checked on an object sit together, each with how many times it
+        passed and failed.</li>
+      <li><strong>Take the trace with you.</strong> The viewer can save the
+        map as a picture, or download the run as a CSV or a trace file. None
+        of them is scrubbed.</li>
+      <li>The Summary links to its own Trace and Scrubbed tabs.</li>
+    </ul>
+    <h3>Changed</h3>
+    <ul>
+      <li><strong>Each run adds a hidden tab.</strong> The viewer reads the
+        run from a tab named Trace file, and the Summary says it's there. It
+        isn't scrubbed. After you delete a run's Summary and Trace, its hidden
+        tab goes the next time you analyze a log or open the viewer.</li>
+      <li>A new look: violet, with a new logo, in the tabs, the windows and
+        this site. The sheet is still white.</li>
+      <li>The Analyze window starts with just the log. The label and the
+        display choices are under More options.</li>
+      <li>With two logs chosen, there are two buttons: Analyze both, and
+        Compare before and after.</li>
+      <li>The Trace and Summary show a <code>|</code> your code printed as
+        <code>|</code>, where Salesforce's log has
+        <code>&amp;#124;</code>.</li>
+    </ul>
+    <h3>Fixed</h3>
+    <ul>
+      <li>The Analyze window shows its progress again while a run is working,
+        and messages have a line of their own.</li>
+      <li>A test run says the right number of test methods. It could count
+        one method twice, or miss one.</li>
+    </ul>
+    <p>Runs made before this version don't open in the viewer. Analyze the
+      log again to see its map.</p>
   </section>
 
   <section class="release">
