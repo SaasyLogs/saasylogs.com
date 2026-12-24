@@ -8,9 +8,7 @@
 <meta name="description" content="Paste or upload a Salesforce debug log into a Google Sheet and see the path your save actually took: every trigger, flow and class, in order, then what went wrong and where the time went.">
 <link rel="canonical" href="https://saasylogs.com/">
 
-<!-- Two theme-colors so the browser chrome follows the user's system setting. -->
-<meta name="theme-color" content="#faf6f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#17120f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#191919">
 
 <!-- Open Graph / Twitter so shared links preview properly -->
 <meta property="og:type" content="website">
@@ -23,17 +21,17 @@
 <meta name="twitter:description" content="Salesforce Apex debug logs, read back as the path your transaction actually took — triggers, flows, workflow rules and classes, in the order they ran.">
 
 <!--
-  Two marks, deliberately. logo.svg is the SL monogram — Marigold with an
-  Ember keyline baked into the file, because Google, Slack and LinkedIn all
+  Two marks, deliberately. logo.svg is the SL monogram: violet with a
+  pale keyline baked into the file, because Google, Slack and LinkedIn all
   render it on backgrounds of their own and CSS reaches none of them.
-  favicon.svg is the sunglasses alone, Soot on a Marigold tile: at 16-32px a
+  favicon.svg is the sunglasses alone, Soot on a pale violet tile: at 16-32px a
   4% keyline is sub-pixel and turns to mush, so the small mark takes its
-  contrast from the tile instead, at 8.65:1.
+  contrast from the tile instead, at 9.03:1.
   .ico is listed last as a fallback for browsers that ignore SVG icons.
 
   This used to say "the glasses left the logo - letters cannot wear sunglasses
   and still be letters." They came back on 21 Sept and they do both, but only
-  because of a Marigold halo that keeps the black glass off the white letter.
+  because of a tile-coloured halo that keeps the black glass off the white letter.
   brand/README.md has the position and why it is not a free parameter.
 
   VERSION EACH URL INDEPENDENTLY. Browsers cache favicons far more aggressively
@@ -41,40 +39,39 @@
   indefinitely - so the blue mark survived the recolour on machines that had
   already seen it. Bump a number only when THAT file's bytes change:
 
-    favicon*        v=2   unchanged since 19 Sept
-    logo.svg        v=3   sunglasses, 21 Sept
-    og-image.png    v=4   rebuilt twice after v=3 while the glasses moved
+    favicon*        v=3   violet, 23 Dec
+    logo.svg        v=4   violet, 23 Dec
+    og-image.png    v=5   violet, 23 Dec
 
   og-image is the cautionary one. It went to v=3, then the image was
   regenerated twice at different glasses heights without the number moving -
   so for two commits the tag promised a file that had already changed under
   it. A regenerated asset needs a bump even when nothing in the HTML did.
 -->
-<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg?v=2">
-<link rel="apple-touch-icon" href="/brand/favicon-180.png?v=2">
-<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png?v=2">
-<link rel="icon" href="/brand/favicon.ico?v=2" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/brand/favicon.svg?v=3">
+<link rel="apple-touch-icon" href="/brand/favicon-180.png?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png?v=3">
+<link rel="icon" href="/brand/favicon.ico?v=3" sizes="any">
 <!--
   og:image is 1200x630, not the 512 square it used to be. twitter:card above
   has always said summary_large_image, which wants roughly 1.91:1 - handed a
   square, the card either crops it or quietly downgrades. The tag claimed a
   layout the image could not fill. 1200x630 is what both LinkedIn and X read.
 -->
-<meta property="og:image" content="https://saasylogs.com/og-image.png?v=4">
+<meta property="og:image" content="https://saasylogs.com/og-image.png?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Saasy Logs: an S and L monogram wearing sunglasses, over the words Saasy Logs">
-<meta name="twitter:image" content="https://saasylogs.com/og-image.png?v=4">
+<meta name="twitter:image" content="https://saasylogs.com/og-image.png?v=5">
 
-<link rel="stylesheet" href="/styles.css?v=5">
+<link rel="stylesheet" href="/styles.css?v=8">
 </head>
 <body>
 
 <header>
-  <!-- ?v=3: logo.svg changed on 21 Sept (the sunglasses came back). The
-       favicons below are still v=2 because those files did NOT change - the
-       point of the query string is to move only when the bytes do. -->
-  <img class="logo" src="/brand/logo.svg?v=3" width="132" height="132"
+  <!-- The query string moves only when the file's bytes do; see the list in
+       the head. -->
+  <img class="logo" src="/brand/logo.svg?v=4" width="132" height="132"
        alt="Saasy Logs logo: an S and L monogram wearing sunglasses">
 
   <h1>SAASY LOGS</h1>
@@ -198,12 +195,12 @@
       <table class="trace">
         <caption class="sr-only">Example code path: the top-level steps a save went through</caption>
         <thead>
-          <tr><th>Code path</th><th>Kind</th><th>Ran</th><th>Object</th></tr>
+          <tr><th>Code path</th><th class="mid">Kind</th><th class="mid">Ran</th><th class="mid">Object</th></tr>
         </thead>
         <tbody>
-          <tr><td><code>OrderItemTrigger</code></td><td><span class="k k-trig">Trigger</span></td><td>×2</td><td>OrderItem</td></tr>
-          <tr><td><code>&nbsp;&nbsp;&nbsp;&nbsp;OrderTrigger</code></td><td><span class="k k-trig">Trigger</span></td><td>×2</td><td>Order</td></tr>
-          <tr><td><code>&nbsp;&nbsp;&nbsp;&nbsp;Set Order Owner</code></td><td><span class="k k-wf">Flow</span></td><td>once</td><td>—</td></tr>
+          <tr><td><code>OrderItemTrigger</code></td><td class="k k-trig">Trigger</td><td class="count">×2</td><td class="mid">OrderItem</td></tr>
+          <tr><td><code>&nbsp;&nbsp;&nbsp;&nbsp;OrderTrigger</code></td><td class="k k-trig">Trigger</td><td class="count">×2</td><td class="mid">Order</td></tr>
+          <tr><td><code>&nbsp;&nbsp;&nbsp;&nbsp;Set Order Owner</code></td><td class="k k-wf">Flow</td><td class="count">×1</td><td class="mid">(none)</td></tr>
         </tbody>
       </table>
     </div>
@@ -247,32 +244,32 @@
       <table>
         <caption class="sr-only">Example ranked findings from a debug log</caption>
         <thead>
-          <tr><th scope="col">Severity</th><th scope="col">Finding</th><th scope="col">Where</th></tr>
+          <tr><th scope="col">Finding</th><th scope="col" class="mid">Severity</th><th scope="col">Where</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td><span class="sev sev-crit">CRITICAL</span></td>
             <td>CPU time exceeded: 30,064 of 25,000 (120%)</td>
+            <td class="sev sev-crit">CRITICAL</td>
             <td><code>namespace (default)</code></td>
           </tr>
           <tr>
-            <td><span class="sev sev-err">ERROR</span></td>
             <td>System.LimitException: Apex CPU time limit exceeded</td>
+            <td class="sev sev-err">ERROR</td>
             <td><code>findRelatedSettings</code>, Apex line 22 — 5 occurrences</td>
           </tr>
           <tr>
-            <td><span class="sev sev-warn">WARN</span></td>
             <td>10.40 s unlogged gap (60% of transaction)</td>
+            <td class="sev sev-warn">WARN</td>
             <td>between <code>SOQL_EXECUTE_END</code> and <code>DML_BEGIN</code></td>
           </tr>
           <tr>
-            <td><span class="sev sev-warn">WARN</span></td>
             <td>Log is incomplete — Salesforce discarded 35.8 MB</td>
+            <td class="sev sev-warn">WARN</td>
             <td>Timings across the skip are unreliable</td>
           </tr>
           <tr>
-            <td><span class="sev sev-info">INFO</span></td>
             <td>104.5 s self time in <code>updateChildRecords</code></td>
+            <td class="sev sev-info">INFO</td>
             <td>25 calls · 125 s total · 25 DML — DML inside a loop</td>
           </tr>
         </tbody>
@@ -289,14 +286,14 @@
       <table class="trace">
         <caption class="sr-only">Excerpt of a trace, inside a trigger</caption>
         <thead>
-          <tr><th>Kind</th><th>Class</th><th>Method</th><th>Object</th><th class="num">ms</th></tr>
+          <tr><th class="mid">Kind</th><th>Class</th><th>Method</th><th>Object</th><th class="num">Total ms</th></tr>
         </thead>
         <tbody>
-          <tr><td><span class="k k-trig">Trigger</span></td><td><code>—</code></td><td><code>—</code></td><td>OrderItem</td><td class="num">178.6</td></tr>
-          <tr><td><span class="k">Method</span></td><td><code>TriggerRouter</code></td><td><code>Run(IHandler)</code></td><td>OrderItem</td><td class="num">176.7</td></tr>
-          <tr class="hot"><td><span class="k">Method</span></td><td><code>OrderItemHandler</code></td><td><code>IsDisabled()</code></td><td>OrderItem</td><td class="num">62.4</td></tr>
-          <tr><td><span class="k">Method</span></td><td><code>HandlerSettings</code></td><td><code>findRelatedSettings(Id, Id)</code></td><td>OrderItem</td><td class="num">59.8</td></tr>
-          <tr><td><span class="k k-wf">Workflow</span></td><td><code>—</code></td><td><code>Recalculate Order Total ×4</code></td><td>OrderItem</td><td class="num"></td></tr>
+          <tr><td class="k k-trig">Trigger</td><td><code>—</code></td><td><code>—</code></td><td>OrderItem</td><td class="num">178.6</td></tr>
+          <tr><td class="k">Method</td><td><code>TriggerRouter</code></td><td><code>Run(IHandler)</code></td><td>OrderItem</td><td class="num">176.7</td></tr>
+          <tr><td class="k">Method</td><td><code>OrderItemHandler</code></td><td><code>IsDisabled()</code></td><td>OrderItem</td><td class="num">62.4</td></tr>
+          <tr><td class="k">Method</td><td><code>HandlerSettings</code></td><td><code>findRelatedSettings(Id, Id)</code></td><td>OrderItem</td><td class="num">59.8</td></tr>
+          <tr><td class="k k-wf">Workflow</td><td><code>—</code></td><td><code>Recalculate Order Total ×4</code></td><td>OrderItem</td><td class="num"></td></tr>
         </tbody>
       </table>
     </div>
@@ -344,6 +341,7 @@
         <ul class="feature-list">
           <li><strong>The code path.</strong> Which trigger fired, what it set off, on which object.</li>
           <li><strong>The route, in order.</strong> Triggers, flows, workflow rules, validations, classes.</li>
+          <li><strong>The trace viewer.</strong> The run as a map: what ran, in what order, and what it called. Click a shape for its detail.</li>
           <li><strong>Filter without re-running.</strong> By trigger, class, method, object or limit type.</li>
           <li><strong>A summary in sentences.</strong> The duck goes first.</li>
           <li><strong>The shortlist.</strong> Fatal errors, blown limits, unlogged gaps, hotspots — ranked.</li>
@@ -444,9 +442,11 @@
            does not. -->
       <p>
         <strong>What it leaves in your spreadsheet.</strong> Each run adds its
-        own tabs: a Summary, a Trace, and a scrubbed copy of the log, plus a
-        small marker on those tabs so it can find them again if you choose
-        <em>Replace my last run</em>. They are yours to keep or delete.
+        own tabs: a Summary, a Trace, and a scrubbed copy of the log. It also
+        adds a hidden tab named Trace file, which the trace viewer reads. That
+        tab holds text from your log and isn't scrubbed, so anyone who can
+        open the spreadsheet can unhide it. A small marker on each tab lets
+        Saasy Logs find it again. The tabs are yours to keep or delete.
       </p>
       <!-- 6 Oct. Google's privacy review flagged: "does not specify any data
            protection mechanisms for sensitive data". Its list of common
@@ -473,9 +473,11 @@
       <p>
         <strong>How long it is kept, and how to delete it.</strong> The log
         text is held in memory only while a run is working, and released when
-        it finishes. What lasts is what you can see: the tabs each run adds,
-        and the small marker on them. They stay until you delete the tabs or
-        the spreadsheet. To stop Saasy Logs using your data altogether,
+        it finishes. What lasts is the tabs each run adds, the hidden one
+        included, and the small marker on them. They stay until you delete the
+        tabs or the spreadsheet. Once a run's Summary and Trace are both
+        deleted, its hidden tab is deleted the next time you analyze a log or
+        open the trace viewer. To stop Saasy Logs using your data altogether,
         uninstall it from Extensions → Add-ons → Manage add-ons and remove its
         access at
         <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.
@@ -512,7 +514,7 @@
         stored), and clicks on the Install button. It stores no cookies and no personal data. This
         covers the website only; the add-on works as described above.
       </p>
-      <p class="updated">Last updated 30 November 2026 · Questions: <a href="mailto:support@saasylogs.com">support@saasylogs.com</a></p>
+      <p class="updated">Last updated 23 December 2026 · Questions: <a href="mailto:support@saasylogs.com">support@saasylogs.com</a></p>
     </section>
 
     <section class="legal-section" id="terms">

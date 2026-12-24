@@ -172,7 +172,7 @@ https with a path.
 
 ## Brand
 
-`brand/README.md` is the source of truth: the mark, the Ember palette with
+`brand/README.md` is the source of truth: the mark, the violet palette with
 measured contrast ratios, type, and what every file is for. Read it before
 changing an icon — the sunglasses position in particular is a tested value,
 not a taste call, and there's a note about judging it at 1:1.

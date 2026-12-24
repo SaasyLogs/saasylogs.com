@@ -48,7 +48,7 @@ Three things hold it up. Remove any one and the mush returns:
 
 1. **Glasses reach the crossing and stop.** They never cross it.
 2. **Letters dropped to baseline `y=360`** (from `337.65`) for headroom.
-3. **The Marigold halo.** A 16-unit tile-coloured stroke behind the glasses
+3. **The tile-coloured halo.** A 16-unit tile-coloured stroke behind the glasses
    cuts a gap between black glass and white letter. Without it two dark-on-
    light shapes fuse at small sizes. At 64px it is the only reason the S reads
    at all — and it is also what bought the room to sit this low.
@@ -59,23 +59,50 @@ Verified at 512 / 128 / 64. At 32 it does turn to mush, which is what
 **Anything embedding the logo regenerates with it:** `logo-128/256/512.png`,
 `avatar-512.png`, `/og-image.png`, `github-social-preview.png`.
 
-## Palette: Ember
+## Palette
+
+Changed 22 Dec (DUCK-74): the site, the Sheet and the trace viewer share one
+set of colours. The live lists are in `styles.css` here, and in `Render.gs` and
+`ViewerStyle.html` in the App repo. The logo changed with
+them on 23 Dec.
+
+**The logo's own colours**
 
 | Token | Hex | Use |
 |---|---|---|
-| Marigold | `#f59e0b` | tile, brand colour, accents |
-| Copper | `#e2622a` | keyline, "Logs", headline emphasis |
-| Ember | `#c1362b` | dialog accent, warnings, the gap line |
-| Soot | `#17120f` | dark backgrounds, sunglasses |
-| Chalk | `#faf6f3` | letters, text on dark |
+| Violet | `#6a41b8` | tile |
+| Pale violet | `#c5a5ff` | keyline; the favicon's tile |
+| Soot | `#17120f` | sunglasses |
+| White | `#ffffff` | letters |
+
+Violet since 23 Dec. Before that: Marigold `#f59e0b`, Copper `#e2622a`.
+
+**The site**
+
+Dark for everyone since 23 Dec. The orange is gone.
+
+| Use | Site | On the light windows and Sheet |
+|---|---|---|
+| Page | `#191919` | `#eceff3`, Sheet `#ffffff` |
+| Card | `#1f1f1f` | `#ffffff` |
+| Text | `#eaecf0` | `#1f2328` |
+| Secondary text | `#a5acbb` | `#4f5866` |
+| Violet: logo, tagline, buttons | `#c5a5ff` | `#6a41b8` |
+| Cyan: links; figures in the Sheet | `#5feded` | `#0b6870` |
+| Lime: what is done, saves | `#9be962` | on `#26391a` only |
+| Trigger label | `#20103f` on `#c5a5ff` | the same |
+
+**The samples** (the tables and the What happened box on the homepage) are drawn
+as the Sheet draws them, in both modes: white, charcoal bands, whole cells
+filled, teal figures. Decided 23 Dec: the site must not look better than the
+product. Their values are `Render.gs`'s; change them there first.
 
 **Contrast, measured:**
 
-- Chalk on Marigold — **2.00:1**. Below WCAG for text, which is why it is only
-  used for heavy letterforms at 128px and up, never for words.
-- Soot on Marigold — **8.65:1**. What `favicon.svg` uses, because at 16px
-  weight stops compensating for contrast.
-- Copper on Chalk — **3.25:1**. Large text only.
+- Text on the page: **14.86:1**. Violet: **8.54:1**. Cyan links: **12.41:1**.
+- Button text on pale violet: **8.45:1**. White on violet, for the logo's
+  letters and the windows' buttons: **6.86:1**.
+- Soot on pale violet: **9.03:1**. What `favicon.svg` uses.
 
 Every colour in the logo is **fixed**. An earlier version switched with
 `prefers-color-scheme`; it was reverted because the file gets rendered by
