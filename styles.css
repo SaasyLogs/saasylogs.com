@@ -382,6 +382,10 @@
     display: block; width: 100%; height: auto;
     border: 1px solid var(--border); border-radius: 8px;
   }
+  /* The home page's one screenshot: same frame as the See page's. */
+  figure.shot { margin: 18px 0 22px; }
+  figure.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; }
+  figure.shot figcaption { margin-top: 8px; font-size: .9rem; text-align: center; }
   /* A window, not a whole sheet: full width would blow it up. */
   .see figure.small img { max-width: 34rem; margin: 0 auto; }
   .see-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
