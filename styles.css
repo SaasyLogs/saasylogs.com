@@ -338,6 +338,7 @@
     content: "✓"; color: var(--now-fg); font-weight: 700;
     position: absolute; left: 0; top: 0;
   }
+  .stage-more { margin: 14px 0 0; font-size: .93rem; }
   .feature-list strong { color: var(--text-main); font-weight: 600; }
   .feature-list code { white-space: nowrap; }
 
